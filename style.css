@@ -1,0 +1,1147 @@
+
+/* ========================================
+   ROOT VARIABLES
+   Main colors, borders, and shared values
+======================================== */
+
+:root {
+    --navy: #0A1F4C;
+    --navy-d: #06133A;
+    --blue: #1F51FF;
+    --blue-d: #1238B8;
+
+    --bg: #F1F4F9;
+    --line: #E2E8F0;
+
+    --txt: #0F172A;
+    --mut: #64748B;
+
+    --r: 16px;
+}
+
+
+/* ========================================
+   GLOBAL RESET
+   Basic styles applied across the app
+======================================== */
+
+* {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Completely hide elements with the hidden attribute */
+[hidden] {
+    display: none !important;
+}
+
+html,
+body {
+    margin: 0;
+}
+
+/* Main page appearance and typography */
+body {
+    background: var(--bg);
+    color: var(--txt);
+
+    font: 16px/1.5 ui-rounded, "SF Pro Rounded",
+        "Nunito", "Varela Round", system-ui,
+        -apple-system, "Segoe UI", Roboto, sans-serif;
+
+    font-weight: 600;
+
+    padding-bottom: calc(104px + env(safe-area-inset-bottom));
+}
+
+/* Remove default button styling */
+button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    cursor: pointer;
+}
+
+/* Standard icon dimensions */
+i[data-lucide],
+svg.lucide {
+    width: 20px;
+    height: 20px;
+    stroke-width: 2.5;
+    flex: none;
+}
+
+
+/* ========================================
+   HEADER
+   Main navigation bar and brand identity
+======================================== */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+
+    background: var(--navy);
+    color: #fff;
+
+    padding-top: env(safe-area-inset-top);
+
+    box-shadow: 0 4px 0 var(--navy-d);
+}
+
+/* Navigation bar layouts */
+.bar {
+    display: none;
+    align-items: center;
+    gap: 4px;
+
+    min-height: 60px;
+    padding: 0 10px 0 16px;
+}
+
+/* Show the correct navigation bar for each app mode */
+body[data-mode=home] .bar-home,
+body[data-mode=select] .bar-select,
+body[data-mode=trash] .bar-trash {
+    display: flex;
+}
+
+/* Brand name and logo container */
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    font-weight: 900;
+    font-size: 21px;
+    letter-spacing: .3px;
+}
+
+/* Brand logo */
+.logo {
+    display: grid;
+    place-items: center;
+
+    width: 34px;
+    height: 34px;
+
+    border-radius: 11px;
+    background: var(--blue);
+
+    box-shadow: 0 3px 0 var(--blue-d);
+    transform: rotate(-6deg);
+}
+
+/* Push remaining navigation items to the right */
+.grow {
+    flex: 1;
+}
+
+/* Icon buttons */
+.icon-btn {
+    display: grid;
+    place-items: center;
+
+    width: 44px;
+    height: 44px;
+
+    border-radius: 14px;
+    transition: transform .1s;
+}
+
+/* Icon button press effect */
+.icon-btn:active {
+    background: rgba(127, 127, 127, .2);
+    transform: scale(.88);
+}
+
+/* Disabled icon buttons */
+.icon-btn:disabled {
+    opacity: .3;
+    cursor: default;
+}
+
+/* White icon and text variants */
+.light {
+    color: #fff;
+}
+
+/* Text-based navigation buttons */
+.txt-btn {
+    padding: 10px 14px;
+
+    font-weight: 800;
+    color: #fff;
+
+    border-radius: 14px;
+}
+
+.txt-btn:active {
+    background: rgba(255, 255, 255, .15);
+}
+
+
+/* ========================================
+   MAIN CONTENT
+   Page container and screen visibility
+======================================== */
+
+main {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 16px;
+}
+
+/* Hide the home screen when viewing the trash */
+body[data-mode=trash] #home,
+#trash {
+    display: none;
+}
+
+/* Show the trash screen in trash mode */
+body[data-mode=trash] #trash {
+    display: block;
+}
+
+
+/* ========================================
+   WELCOME SECTION
+   Main introductory banner
+======================================== */
+
+.welcome {
+    position: relative;
+    overflow: hidden;
+
+    background: var(--navy);
+    color: #fff;
+
+    border-radius: 24px;
+    padding: 22px;
+    margin-bottom: 16px;
+
+    touch-action: pan-y;
+    user-select: none;
+
+    transition: transform .15s;
+
+    box-shadow: 0 5px 0 var(--navy-d);
+}
+
+/* Decorative circle in the upper-right corner */
+.welcome::after {
+    content: "";
+
+    position: absolute;
+    right: -30px;
+    top: -30px;
+
+    width: 120px;
+    height: 120px;
+
+    border-radius: 50%;
+    background: var(--blue);
+    opacity: .4;
+}
+
+/* Decorative circle near the bottom */
+.welcome::before {
+    content: "";
+
+    position: absolute;
+    right: 56px;
+    bottom: -22px;
+
+    width: 56px;
+    height: 56px;
+
+    border-radius: 50%;
+    background: var(--blue);
+    opacity: .25;
+}
+
+/* Welcome heading */
+.welcome h1 {
+    margin: 0 0 4px;
+
+    font-size: 24px;
+    font-weight: 900;
+
+    position: relative;
+}
+
+/* Welcome description */
+.welcome p {
+    margin: 0 0 12px;
+    color: #CBD5F5;
+    position: relative;
+}
+
+/* Small welcome information */
+.welcome small {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    color: #9FB4FF;
+    font-size: 13px;
+    font-weight: 700;
+
+    position: relative;
+}
+
+
+/* ========================================
+   BANNER
+   Notification or announcement banner
+======================================== */
+
+.banner {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    background: #fff;
+    border: 2px solid var(--blue);
+    border-radius: var(--r);
+
+    padding: 10px 14px;
+    margin-bottom: 16px;
+
+    box-shadow: 0 4px 0 var(--blue);
+}
+
+/* Allow banner text to use available space */
+.banner span {
+    flex: 1;
+}
+
+
+/* ========================================
+   SEARCH
+   Search input and focus appearance
+======================================== */
+
+.searchbox {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    background: #fff;
+    border: 2px solid var(--line);
+    border-radius: var(--r);
+
+    padding: 0 16px;
+    color: var(--mut);
+
+    box-shadow: 0 3px 0 var(--line);
+}
+
+/* Highlight search box when its input is focused */
+.searchbox:focus-within {
+    border-color: var(--blue);
+    box-shadow: 0 3px 0 var(--blue);
+}
+
+/* Search input */
+.searchbox input {
+    flex: 1;
+    min-width: 0;
+
+    border: 0;
+    outline: 0;
+    background: none;
+
+    font: inherit;
+    font-weight: 600;
+    color: var(--txt);
+
+    height: 50px;
+}
+
+
+/* ========================================
+   CATEGORY FILTERS
+   Horizontally scrollable category buttons
+======================================== */
+
+.chips {
+    display: flex;
+    gap: 10px;
+
+    overflow-x: auto;
+    padding: 14px 2px 10px;
+
+    scrollbar-width: none;
+}
+
+/* Hide the horizontal scrollbar */
+.chips::-webkit-scrollbar {
+    display: none;
+}
+
+/* Individual category buttons */
+.chips button {
+    flex: none;
+
+    padding: 8px 18px;
+    border-radius: 99px;
+
+    background: #fff;
+    border: 2px solid var(--line);
+
+    box-shadow: 0 3px 0 var(--line);
+
+    font-weight: 800;
+    font-size: 14px;
+    color: var(--mut);
+
+    transition: transform .1s, box-shadow .1s;
+}
+
+/* Category button press effect */
+.chips button:active {
+    transform: translateY(3px);
+    box-shadow: 0 0 0 var(--line);
+}
+
+/* Currently selected category */
+.chips button.on {
+    background: var(--blue);
+    border-color: var(--blue);
+
+    box-shadow: 0 3px 0 var(--blue-d);
+
+    color: #fff;
+}
+
+.chips button.on:active {
+    box-shadow: 0 0 0 var(--blue-d);
+}
+
+
+/* ========================================
+   CARD GRID
+   Layout for displaying saved cards
+======================================== */
+
+.grid {
+    display: grid;
+
+    grid-template-columns: repeat(
+        auto-fill,
+        minmax(min(100%, 250px), 1fr)
+    );
+
+    gap: 14px;
+}
+
+
+/* ========================================
+   INDIVIDUAL CARDS
+   Card appearance and interaction effects
+======================================== */
+
+.card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    position: relative;
+
+    min-height: 150px;
+
+    background: #fff;
+    border: 2px solid var(--line);
+    border-radius: 20px;
+
+    padding: 14px 16px;
+
+    box-shadow: 0 4px 0 var(--line);
+
+    cursor: pointer;
+    user-select: none;
+    -webkit-touch-callout: none;
+
+    transition: transform .1s, box-shadow .1s;
+
+    animation: pop .3s cubic-bezier(.34, 1.56, .64, 1) both;
+}
+
+/* Card press effect */
+.card:active {
+    transform: translateY(4px);
+    box-shadow: 0 0 0 var(--line);
+}
+
+/* Card hover effect on devices that support hovering */
+@media (hover: hover) {
+    .card:hover {
+        border-color: #CBD5E1;
+    }
+}
+
+/* Selected card appearance */
+.card.sel {
+    border-color: var(--blue);
+    background: #F5F8FF;
+    box-shadow: 0 4px 0 var(--blue);
+}
+
+/* Card top row */
+.card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    min-height: 28px;
+}
+
+/* Card-specific icon button */
+.card .icon-btn {
+    width: 40px;
+    height: 40px;
+
+    margin: -6px -8px -6px 0;
+
+    color: var(--mut);
+}
+
+/* Category label */
+.tag {
+    font-size: 12px;
+    font-weight: 800;
+
+    padding: 4px 12px;
+    border-radius: 99px;
+
+    background: var(--t);
+    color: var(--c);
+
+    letter-spacing: .2px;
+}
+
+/* Card title */
+.card h3 {
+    margin: 2px 0 0;
+
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.3;
+
+    overflow-wrap: anywhere;
+}
+
+/* Card text preview */
+.prev {
+    margin: 0;
+
+    color: #475569;
+    font-size: 14px;
+    font-weight: 600;
+
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+
+    overflow: hidden;
+    flex: 1;
+}
+
+/* Card date and additional information */
+.card time,
+.card .meta {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--mut);
+}
+
+
+/* ========================================
+   CHECKBOX
+   Circular selection indicator
+======================================== */
+
+.check {
+    display: grid;
+    place-items: center;
+
+    width: 26px;
+    height: 26px;
+
+    border-radius: 50%;
+    border: 3px solid #CBD5E1;
+
+    color: #fff;
+
+    transition: transform .15s;
+}
+
+/* Checkmark icon inside the selection circle */
+.check i,
+.check svg {
+    width: 14px;
+    height: 14px;
+
+    opacity: 0;
+    stroke-width: 3.5;
+}
+
+/* Active checkbox appearance */
+.check.on {
+    background: var(--blue);
+    border-color: var(--blue);
+
+    animation: bounce .3s cubic-bezier(.34, 1.56, .64, 1);
+}
+
+/* Show the checkmark when selected */
+.check.on i,
+.check.on svg {
+    opacity: 1;
+}
+
+
+/* ========================================
+   CARD ACTION ROW
+   Buttons displayed inside cards
+======================================== */
+
+.row {
+    display: flex;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+/* Make card action buttons share available space */
+.row .btn {
+    flex: 1;
+    padding: 8px;
+    font-size: 14px;
+}
+
+
+/* ========================================
+   CATEGORY COLORS
+   Individual colors for each card category
+======================================== */
+
+.cat-personal {
+    --c: #BE185D;
+    --t: #FCE7F3;
+}
+
+.cat-goal {
+    --c: #15803D;
+    --t: #DCFCE7;
+}
+
+.cat-idea {
+    --c: #6D28D9;
+    --t: #EDE9FE;
+}
+
+.cat-thought {
+    --c: #A16207;
+    --t: #FEF9C3;
+}
+
+.cat-lesson {
+    --c: #0369A1;
+    --t: #E0F2FE;
+}
+
+.cat-work {
+    --c: #C2410C;
+    --t: #FFEDD5;
+}
+
+.cat-study {
+    --c: #1D4ED8;
+    --t: #DBEAFE;
+}
+
+
+/* ========================================
+   HINTS AND EMPTY STATES
+   Messages shown when content is missing
+======================================== */
+
+.hint {
+    color: var(--mut);
+
+    margin: 0 0 12px;
+
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* Empty content container */
+.empty {
+    text-align: center;
+    padding: 48px 20px;
+
+    color: var(--mut);
+}
+
+/* Empty state icon */
+.empty i,
+.empty svg {
+    width: 56px;
+    height: 56px;
+
+    color: var(--blue);
+    margin-bottom: 8px;
+
+    animation: float 2.4s ease-in-out infinite;
+}
+
+/* Empty state heading */
+.empty h2 {
+    margin: 0 0 6px;
+
+    color: var(--txt);
+    font-size: 22px;
+    font-weight: 900;
+}
+
+/* Empty state description */
+.empty p {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   BUTTONS
+   Shared button styles and variations
+======================================== */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    min-height: 46px;
+    padding: 10px 20px;
+
+    border-radius: 14px;
+
+    font-weight: 800;
+
+    background: #fff;
+    border: 2px solid var(--line);
+
+    box-shadow: 0 4px 0 var(--line);
+
+    transition: transform .1s, box-shadow .1s;
+}
+
+/* Button press effect */
+.btn:active {
+    transform: translateY(4px);
+    box-shadow: 0 0 0 var(--line);
+}
+
+/* Main primary action button */
+.btn.primary {
+    background: var(--blue);
+    border-color: var(--blue);
+
+    box-shadow: 0 4px 0 var(--blue-d);
+
+    color: #fff;
+
+    text-transform: uppercase;
+    letter-spacing: .6px;
+    font-size: 14px;
+}
+
+/* Primary button press effect */
+.btn.primary:active {
+    box-shadow: 0 0 0 var(--blue-d);
+}
+
+/* Danger or destructive action button */
+.btn.danger {
+    color: #B91C1C;
+}
+
+
+/* ========================================
+   FLOATING ACTION BUTTON (FAB)
+   Main fixed button for creating content
+======================================== */
+
+.fab {
+    position: fixed;
+
+    right: max(16px, env(safe-area-inset-right));
+    bottom: calc(18px + env(safe-area-inset-bottom));
+
+    z-index: 15;
+
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    height: 58px;
+    padding: 0 24px 0 18px;
+
+    border-radius: 99px;
+
+    background: var(--blue);
+    color: #fff;
+
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: .6px;
+
+    box-shadow:
+        0 5px 0 var(--blue-d),
+        0 10px 22px rgba(31, 81, 255, .35);
+
+    transition: transform .1s, box-shadow .1s;
+}
+
+/* FAB press effect */
+.fab:active {
+    transform: translateY(5px);
+
+    box-shadow:
+        0 0 0 var(--blue-d),
+        0 4px 10px rgba(31, 81, 255, .3);
+}
+
+/* Hide FAB in selection and trash modes */
+body[data-mode=select] .fab,
+body[data-mode=trash] .fab {
+    display: none;
+}
+
+
+/* ========================================
+   EDITOR
+   Full-screen editing interface
+======================================== */
+
+#editor {
+    position: fixed;
+    left: 0;
+    top: 0;
+
+    width: 100%;
+    height: 100dvh;
+
+    z-index: 40;
+
+    display: flex;
+    flex-direction: column;
+
+    background: #fff;
+
+    padding:
+        env(safe-area-inset-top)
+        0
+        env(safe-area-inset-bottom);
+
+    animation: up .25s cubic-bezier(.34, 1.3, .64, 1);
+}
+
+/* Editor navigation and action bar */
+.ed-bar {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+
+    padding: 8px 10px;
+
+    border-bottom: 2px solid var(--line);
+}
+
+/* Buttons inside the editor bar */
+.ed-bar .btn {
+    min-height: 42px;
+
+    padding: 6px 16px;
+    margin-left: 4px;
+}
+
+/* Editor status information */
+.status {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--mut);
+
+    padding-left: 4px;
+}
+
+/* Shared editor input styles */
+#ed-title,
+#ed-body {
+    width: 100%;
+    max-width: 760px;
+
+    margin: 0 auto;
+
+    border: 0;
+    outline: 0;
+
+    background: none;
+    color: var(--txt);
+
+    font-family: inherit;
+    padding: 0 20px;
+}
+
+/* Editor title input */
+#ed-title {
+    font-size: 30px;
+    font-weight: 900;
+
+    padding-top: 18px;
+    padding-bottom: 6px;
+
+    color: var(--navy);
+}
+
+/* Main editor text area */
+#ed-body {
+    flex: 1;
+
+    resize: none;
+
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.75;
+
+    padding-top: 8px;
+    padding-bottom: 24px;
+}
+
+
+/* ========================================
+   BOTTOM SHEET
+   Popup panel for additional actions
+======================================== */
+
+#sheet {
+    position: fixed;
+    inset: 0;
+
+    z-index: 60;
+
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+
+    background: rgba(10, 31, 76, .55);
+
+    animation: fade .15s;
+}
+
+/* Bottom sheet content container */
+#sheet-box {
+    width: 100%;
+    max-width: 440px;
+    max-height: 85dvh;
+
+    overflow-y: auto;
+
+    background: #fff;
+
+    border-radius: 28px 28px 0 0;
+
+    padding:
+        20px
+        16px
+        calc(18px + env(safe-area-inset-bottom));
+
+    animation: up .25s cubic-bezier(.34, 1.3, .64, 1);
+}
+
+/* Bottom sheet heading */
+#sheet-box h2 {
+    margin: 0 0 8px;
+
+    font-size: 20px;
+    font-weight: 900;
+
+    overflow-wrap: anywhere;
+}
+
+/* Bottom sheet description */
+#sheet-box p {
+    margin: 0 0 10px;
+
+    color: #475569;
+    overflow-wrap: anywhere;
+}
+
+/* Bottom sheet input */
+#sheet-box input {
+    width: 100%;
+
+    font: inherit;
+    font-weight: 600;
+
+    padding: 12px 14px;
+
+    border: 2px solid var(--line);
+    border-radius: 14px;
+
+    margin-bottom: 10px;
+    outline: 0;
+}
+
+/* Highlight input when focused */
+#sheet-box input:focus {
+    border-color: var(--blue);
+}
+
+/* Bottom sheet action buttons container */
+.sheet-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Full-width action buttons */
+.sheet-actions .btn {
+    justify-content: flex-start;
+    width: 100%;
+}
+
+/* Center the sheet on wider screens */
+@media (min-width: 600px) {
+    #sheet {
+        align-items: center;
+    }
+
+    #sheet-box {
+        border-radius: 28px;
+    }
+}
+
+
+/* ========================================
+   TOAST NOTIFICATION
+   Temporary message displayed above FAB
+======================================== */
+
+#toast {
+    position: fixed;
+
+    left: 50%;
+    transform: translateX(-50%);
+
+    bottom: calc(96px + env(safe-area-inset-bottom));
+
+    z-index: 80;
+
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    max-width: calc(100% - 32px);
+
+    background: var(--navy);
+    color: #fff;
+
+    font-weight: 700;
+
+    padding: 12px 18px;
+    border-radius: 16px;
+
+    box-shadow:
+        0 4px 0 var(--navy-d),
+        0 10px 24px rgba(0, 0, 0, .25);
+
+    animation: toastin .3s cubic-bezier(.34, 1.56, .64, 1);
+}
+
+/* Action link inside toast */
+#toast .link {
+    color: #9FB4FF;
+    font-weight: 900;
+
+    padding: 4px 6px;
+}
+
+
+/* ========================================
+   ANIMATIONS
+   Reusable animations across the interface
+======================================== */
+
+/* Card entrance animation */
+@keyframes pop {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(.96);
+    }
+}
+
+/* Fade-in animation */
+@keyframes fade {
+    from {
+        opacity: 0;
+    }
+}
+
+/* Slide-up animation */
+@keyframes up {
+    from {
+        transform: translateY(30px);
+        opacity: 0;
+    }
+}
+
+/* Checkbox bounce animation */
+@keyframes bounce {
+    0% {
+        transform: scale(.6);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Gentle floating animation */
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-6px);
+    }
+}
+
+/* Toast entrance animation */
+@keyframes toastin {
+    from {
+        transform: translate(-50%, 20px);
+        opacity: 0;
+    }
+}
+
+
+/* ========================================
+   ACCESSIBILITY
+   Respect users who prefer reduced motion
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}

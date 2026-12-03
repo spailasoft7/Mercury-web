@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A1F4C">
+<title>Mercury</title>
+<link rel="stylesheet" href="style.css">
+<!-- TEMPORARY: online Lucide icons. Replace with local SVGs before the offline release. -->
+<script src="lucide.min.js"></script>
+</head>
+<body data-mode="home">
+
+<header>
+  <div class="bar bar-home">
+ <div class="brand">
+<button onclick="window.location.href='canvas /index.html'" class="logo">M</button>
+  Mercury
+</div>
+    <button class="icon-btn light" id="btn-settings" aria-label="Settings"><i data-lucide="settings"></i></button>
+  </div>
+  <div class="bar bar-select">
+    <button class="icon-btn light" id="sel-cancel" aria-label="Cancel selection"><i data-lucide="x"></i></button>
+    <b id="sel-count">0 selected</b>
+    <span class="grow"></span>
+    <button class="icon-btn light" id="sel-all" aria-label="Select all visible"><i data-lucide="check-check"></i></button>
+    <button class="icon-btn light" id="sel-cat" aria-label="Categorise selected"><i data-lucide="tag"></i></button>
+    <button class="icon-btn light" id="sel-export" aria-label="Export selected"><i data-lucide="download"></i></button>
+    <button class="icon-btn light" id="sel-del" aria-label="Delete selected"><i data-lucide="trash-2"></i></button>
+  </div>
+  <div class="bar bar-trash">
+    <button class="icon-btn light" id="trash-back" aria-label="Back"><i data-lucide="arrow-left"></i></button>
+    <b>Recycling bin</b>
+    <span class="grow"></span>
+    <button class="txt-btn" id="trash-empty">Empty bin</button>
+  </div>
+</header>
+
+<main>
+  <section id="home">
+    <div class="welcome" id="welcome">
+      <h1>Your personal workspace</h1>
+      <p>Capture thoughts, goals and lessons fast. Organise them later.</p>
+      <small><i data-lucide="chevrons-right"></i> Swipe right on this card to start a note</small>
+    </div>
+    <div id="draft-banner" class="banner" hidden></div>
+    <label class="searchbox"><i data-lucide="search"></i>
+      <input type="search" id="search" placeholder="Search notes" autocomplete="off">
+    </label>
+    <div id="chips" class="chips"></div>
+    <div id="list" class="grid"></div>
+    <div id="empty" class="empty" hidden></div>
+  </section>
+  <section id="trash">
+    <p class="hint">Deleted notes stay here for 7 days, then disappear for good.</p>
+    <div id="trash-list" class="grid"></div>
+    <div id="trash-empty-state" class="empty" hidden></div>
+  </section>
+</main>
+
+<button id="fab" class="fab" aria-label="New note"><i data-lucide="plus"></i><span>New note</span></button>
+
+<div id="editor" hidden role="dialog" aria-label="Note editor">
+  <div class="ed-bar">
+    <button class="icon-btn" id="ed-back" aria-label="Close editor"><i data-lucide="arrow-left"></i></button>
+    <span class="status" id="ed-status"></span>
+    <span class="grow"></span>
+    <button class="icon-btn" id="ed-undo" aria-label="Undo"><i data-lucide="undo-2"></i></button>
+    <button class="icon-btn" id="ed-redo" aria-label="Redo"><i data-lucide="redo-2"></i></button>
+    <button class="icon-btn" id="ed-clear" aria-label="Clear text"><i data-lucide="eraser"></i></button>
+    <button class="btn primary" id="ed-save"><i data-lucide="check"></i>Save</button>
+  </div>
+  <input id="ed-title" placeholder="Title" autocomplete="off" enterkeyhint="next">
+  <textarea id="ed-body" placeholder="What's on your mind?"></textarea>
+</div>
+
+<div id="sheet" hidden><div id="sheet-box"></div></div>
+<div id="toast" hidden></div>
+<input type="file" id="file" accept=".json,application/json" hidden>
+
+<script src="script.js"></script>
+</body>
+</html>
