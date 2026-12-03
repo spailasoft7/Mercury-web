@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="theme-color" content="#0A1F4C">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Spailã Canvas</title>
+<link rel="stylesheet" href="canvas.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <button class="ib" onclick="window.location.href='../index.html'" aria-label="Home"><i data-i="home"></i></button>
+    <input type="text" id="title" maxlength="40" placeholder="Canvas title" autocomplete="off" aria-label="Canvas title">
+    <button class="ib" id="searchBtn" aria-label="Search"><i data-i="search"></i></button>
+    <button class="ib pri" id="addBtn" aria-label="Add card"><i data-i="plus"></i></button>
+    <button class="ib" id="menuBtn" aria-label="Menu"><i data-i="menu"></i></button>
+  </header>
+  <div id="searchBar" hidden>
+    <input type="search" id="q" placeholder="Search cards…" autocomplete="off">
+    <span id="qCount"></span>
+    <button class="soft" id="qNext" aria-label="Next match"><i data-i="down" data-s="16"></i></button>
+    <button class="soft" id="qClose" aria-label="Close search"><i data-i="x" data-s="16"></i></button>
+  </div>
+
+  <div id="viewport">
+    <div id="world">
+      <svg id="edges"><g id="edgeLayer"></g><path id="tempLine" class="temp" d="" style="display:none"/></svg>
+    </div>
+    <div id="empty" hidden>Your canvas is empty.<br>Tap + at the top to add your first card.</div>
+    <div class="undoctl"><button id="undo" aria-label="Undo"><i data-i="undo"></i></button><button id="redo" aria-label="Redo"><i data-i="redo"></i></button></div>
+    <div class="zoomctl">
+      <button id="zoomIn" aria-label="Zoom in"><i data-i="plus"></i></button>
+      <button id="zoomPct" aria-label="Reset to 100%">80%</button>
+      <button id="zoomOut" aria-label="Zoom out"><i data-i="minus"></i></button>
+      <button id="fit" aria-label="Fit everything"><i data-i="fit"></i></button>
+    </div>
+  </div>
+
+  <div id="menu" hidden>
+    <button id="mMercury">Open Mercury</button>
+    <button id="mAddr">Home &amp; Mercury addresses</button>
+    <hr>
+    <button id="mSnap">Snap to grid <span></span></button>
+    <button id="mGrid">Show grid <span></span></button>
+    <button id="mPrev">Online link previews <span></span></button>
+    <hr>
+    <button id="mNotes">Import from notes app</button>
+    <hr>
+    <button id="mExport">Export canvas JSON</button>
+    <button id="mCopy">Copy canvas JSON</button>
+    <button id="mImport">Import canvas JSON</button>
+    <hr>
+    <button id="mClear">Clear canvas</button>
+  </div>
+  <input type="file" id="fileIn" accept=".json,application/json" hidden>
+
+  <div id="sheet">
+    <div class="sh-head"><b id="shTitle">Card</b><div class="row"><button class="soft" id="shMin" aria-label="Collapse">▾</button><button class="soft" id="shClose" aria-label="Close">✕</button></div></div>
+    <div class="sh-body">
+      <div id="cardTools">
+        <input type="text" id="fTitle" placeholder="Title" maxlength="80" autocomplete="off">
+        <textarea id="fBody" rows="2" placeholder="Details"></textarea>
+        <div class="seg types" id="fType"><button data-t="idea">Idea</button><button data-t="task">Task</button><button data-t="goal">Goal</button><button data-t="milestone">Milestone</button><button data-t="note">Note</button><button data-t="link">Link</button></div>
+        <div id="taskTools" hidden><div class="lbl">Task status</div><div class="seg" id="fStatus"><button data-s="todo">Not started</button><button data-s="doing">In progress</button><button data-s="done">Completed</button></div></div>
+        <div id="linkTools" hidden><div class="lbl" id="lkUrl"></div><div class="acts"><button class="soft" id="lkView">View</button><button class="soft" id="lkOpen">Open</button><button class="soft" id="lkRef">Refresh</button></div></div>
+        <div>
+          <div class="seg" id="fSize"><button data-w="170">S</button><button data-w="218">M</button><button data-w="300">L</button><button data-w="400">XL</button></div>
+        </div>
+        <div class="swatches" id="cardColors"></div>
+        <div class="lbl" id="noteHint" hidden>Linked to your notes app: title, label and details refresh when you import again.</div>
+        <div class="acts"><button class="soft" id="dup">Duplicate</button><button class="danger" id="delCard">Delete</button></div>
+      </div>
+      <div id="edgeTools" hidden>
+        <input type="text" id="fLabel" placeholder="Connector label (optional)" maxlength="40" autocomplete="off">
+        <div class="swatches" id="edgeColors"></div>
+        <div class="two">
+          <div class="seg" id="fStyle"><button data-v="curve">Curve</button><button data-v="straight">Straight</button></div>
+          <div class="seg" id="fDash"><button data-v="0">Solid</button><button data-v="1">Dashed</button></div>
+        </div>
+        <div class="acts"><button class="soft" id="reverse">Reverse arrow</button><button class="danger" id="delEdge">Delete</button></div>
+      </div>
+    </div>
+  </div>
+  <div id="addMenu" hidden>
+    <button class="tile" data-add="Idea"><span class="tc" style="background:#1f51ff" data-i="bulb" data-s="20"></span>Idea</button>
+    <button class="tile" data-add="Task"><span class="tc" style="background:#12b76a" data-i="check" data-s="20"></span>Task</button>
+    <button class="tile" data-add="Goal"><span class="tc" style="background:#7a5af8" data-i="target" data-s="20"></span>Goal</button>
+    <button class="tile" data-add="Milestone"><span class="tc" style="background:#f79009" data-i="flag" data-s="20"></span>Milestone</button>
+    <button class="tile" data-add="Note"><span class="tc" style="background:#475467" data-i="note" data-s="20"></span>Note</button>
+    <button class="tile" data-add="Link"><span class="tc" style="background:#0891b2" data-i="link" data-s="20"></span>Link / Media</button>
+  </div>
+  <div id="viewer" hidden>
+    <div class="vh"><b id="vTitle"></b><div class="row"><button class="soft" id="vOpen"><i data-i="ext" data-s="16"></i> Open</button><button class="soft" id="vClose" aria-label="Close"><i data-i="x" data-s="16"></i></button></div></div>
+    <div id="vBody"></div>
+    <p id="vNote"></p>
+  </div>
+  <div id="modal" hidden>
+    <div class="imp-card">
+      <b id="mdTitle"></b><p id="mdDesc"></p>
+      <input type="text" id="mdInput" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <div class="acts"><button class="soft" id="mdCancel">Cancel</button><button class="primary" id="mdOk">OK</button></div>
+    </div>
+  </div>
+  <div id="impBox" hidden>
+    <div class="imp-card">
+      <b>Import from notes app</b>
+      <p>Paste what the notes app copied, or pick its file. Notes you already imported are updated, never duplicated.</p>
+      <textarea id="impText" rows="5" placeholder="Paste notes JSON here"></textarea>
+      <div class="acts"><button class="soft" id="impLocal" hidden>Use notes on this device</button><button class="soft" id="impFile">Choose file</button></div>
+      <div class="acts"><button class="soft" id="impCancel">Cancel</button><button class="primary" id="impGo">Import</button></div>
+    </div>
+  </div>
+  <input type="file" id="notesFileIn" accept=".json,application/json" hidden>
+  <datalist id="kinds"><option value="Idea"><option value="Task"><option value="Milestone"><option value="Goal"><option value="Research"><option value="Note"></datalist>
+  <div id="toast"></div>
+</div>
+
+<script src="canvas.js"></script>
+<script src="export.js"></script>
+</body>
+</html>

@@ -1,0 +1,1645 @@
+
+/* =========================================================
+   SPAILÃ CANVAS
+   Main stylesheet
+   Theme: Navy, Royal Blue, White
+   ========================================================= */
+
+
+/* =========================================================
+   1. ROOT VARIABLES
+   Shared colours and layout values used throughout the app.
+   ========================================================= */
+
+:root {
+    --navy: #0A1F4C;
+    --navy-d: #06133A;
+
+    --blue: #1f51ff;
+    --blue-d: #1238B8;
+
+    --ink: #17233b;
+    --muted: #75819a;
+
+    --line: #dce3f0;
+    --line-d: #c3cde3;
+
+    --paper: #f5f7fc;
+
+    /* Current bottom sheet height. */
+    --sheet: 0px;
+}
+
+
+/* =========================================================
+   2. GLOBAL RESET
+   Basic rules applied to all elements.
+   ========================================================= */
+
+* {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Hide elements when the hidden attribute is applied. */
+[hidden] {
+    display: none !important;
+}
+
+/* Main page settings. */
+html,
+body {
+    margin: 0;
+    height: 100%;
+    overflow: hidden;
+
+    font-family:
+        ui-rounded,
+        "SF Pro Rounded",
+        Nunito,
+        "Varela Round",
+        Inter,
+        system-ui,
+        Arial,
+        sans-serif;
+
+    font-weight: 600;
+    background: var(--paper);
+    color: var(--ink);
+
+    overscroll-behavior: none;
+
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+}
+
+/* Main application container. */
+#app {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+
+/* =========================================================
+   3. HEADER AND TOOLBAR
+   Top navigation, branding and general buttons.
+   ========================================================= */
+
+/* Main top navigation bar. */
+header {
+    flex: none;
+    height: 54px;
+
+    background: var(--navy);
+    color: #fff;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 12px;
+    gap: 8px;
+
+    position: relative;
+    z-index: 6;
+
+    box-shadow: 0 4px 0 var(--navy-d);
+}
+
+/* Application brand name. */
+.brand {
+    font-weight: 900;
+    letter-spacing: .3px;
+    white-space: nowrap;
+}
+
+/* Highlighted part of the brand name. */
+.brand span {
+    color: #7fa0ff;
+}
+
+/* Reusable horizontal flex row. */
+.row {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+/* Default button appearance. */
+button {
+    --sh: #c9d2e8;
+
+    font: inherit;
+    border: 0;
+    border-radius: 14px;
+
+    padding: 9px 12px;
+
+    font-weight: 800;
+    font-size: 12px;
+
+    background: #fff;
+    color: var(--navy);
+
+    cursor: pointer;
+    touch-action: manipulation;
+
+    box-shadow: 0 3px 0 var(--sh);
+
+    transition:
+        transform .1s,
+        box-shadow .1s;
+}
+
+/* Pressed button effect. */
+button:active {
+    transform: translateY(3px);
+    box-shadow: 0 0 0 var(--sh);
+}
+
+/* Disabled buttons appear faded. */
+button:disabled {
+    opacity: .35;
+}
+
+/* Transparent button style. */
+.ghost {
+    --sh: #ffffff22;
+
+    background: #ffffff1a;
+    color: #fff;
+}
+
+/* Soft button style. */
+.soft {
+    --sh: #cdd6f0;
+
+    background: #eef2ff;
+    color: #20366f;
+}
+
+/* Warning or destructive button style. */
+.danger {
+    --sh: #f5b8b3;
+
+    background: #fee4e2;
+    color: #b42318;
+}
+
+/* Horizontal toolbar beneath the header. */
+#toolbar {
+    flex: none;
+    height: 54px;
+
+    display: flex;
+    gap: 8px;
+    align-items: center;
+
+    padding: 0 12px;
+
+    background: #fff;
+    border-bottom: 2px solid var(--line);
+
+    overflow-x: auto;
+    white-space: nowrap;
+
+    position: relative;
+    z-index: 4;
+}
+
+/* Toolbar buttons use the soft button appearance. */
+#toolbar button {
+    --sh: #cdd6f0;
+
+    background: #eef2ff;
+    color: #20366f;
+    flex: none;
+}
+
+/* Small toolbar instructions. */
+#toolbar .hint {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+
+    margin-left: auto;
+    padding-left: 10px;
+
+    flex: none;
+}
+
+
+/* =========================================================
+   4. CANVAS VIEWPORT
+   The visible workspace where cards can be moved around.
+   ========================================================= */
+
+/* Main canvas area. */
+#viewport {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+
+    touch-action: none;
+
+    background-color: #f7f9fd;
+
+    /* Repeating dotted background. */
+    background-image:
+        radial-gradient(
+            circle,
+            #c9d2e6 1.3px,
+            transparent 1.6px
+        );
+
+    cursor: grab;
+}
+
+/* Remove the dotted canvas background. */
+#viewport.nogrid {
+    background-image: none;
+}
+
+/* Cursor while the canvas is being moved. */
+#viewport.panning {
+    cursor: grabbing;
+}
+
+/* Large coordinate space containing the canvas objects. */
+#world {
+    position: absolute;
+    left: 0;
+    top: 0;
+
+    transform-origin: 0 0;
+}
+
+/* SVG layer that displays connections between cards. */
+#edges {
+    position: absolute;
+    left: 0;
+    top: 0;
+
+    width: 1px;
+    height: 1px;
+
+    overflow: visible;
+    pointer-events: none;
+}
+
+/* Normal connection line. */
+.edge {
+    fill: none;
+    stroke-width: 3;
+    stroke-linecap: round;
+}
+
+/* Invisible wider area used to select a connection. */
+.hit {
+    fill: none;
+    stroke: transparent;
+    stroke-width: 24px;
+
+    vector-effect: non-scaling-stroke;
+    pointer-events: stroke;
+
+    cursor: pointer;
+}
+
+/* Selected connection becomes thicker. */
+.sel .edge {
+    stroke-width: 5;
+}
+
+/* Text labels displayed on connections. */
+.elabel {
+    font-size: 12px;
+    font-weight: 800;
+
+    paint-order: stroke;
+    stroke: #f7f9fd;
+    stroke-width: 5px;
+    stroke-linejoin: round;
+}
+
+/* Temporary dashed line while creating a connection. */
+.temp {
+    fill: none;
+    stroke: var(--blue);
+    stroke-width: 3;
+    stroke-dasharray: 7 6;
+    stroke-linecap: round;
+}
+
+
+/* =========================================================
+   5. CANVAS CARDS
+   Base appearance and content of individual cards.
+   ========================================================= */
+
+/* Default card appearance. */
+.card {
+    position: absolute;
+    left: 0;
+    top: 0;
+
+    min-height: 96px;
+
+    background: #fff;
+
+    border: 2px solid var(--line);
+    border-top: 5px solid var(--c, #1f51ff);
+
+    border-radius: 20px;
+
+    box-shadow: 0 5px 0 var(--line-d);
+
+    padding: 12px 14px 14px;
+
+    touch-action: none;
+    cursor: grab;
+}
+
+/* Highlight the currently selected card. */
+.card.selected {
+    outline: 3px solid var(--c);
+    outline-offset: 2px;
+
+    box-shadow: 0 5px 0 var(--c);
+}
+
+/* Highlight a card that can receive a connection. */
+.card.target {
+    outline: 3px dashed #12b76a;
+    outline-offset: 3px;
+}
+
+/* Card category label. */
+.kind {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+
+    color: var(--c);
+    font-weight: 900;
+
+    margin-bottom: 6px;
+    overflow-wrap: anywhere;
+}
+
+/* Card title. */
+.card h3 {
+    font-size: 16px;
+    margin: 0 0 6px;
+
+    font-weight: 900;
+    line-height: 1.25;
+
+    overflow-wrap: anywhere;
+}
+
+/* Card description. */
+.card p {
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.45;
+
+    color: #69758c;
+
+    margin: 0;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================================
+   6. CARD CONNECTORS AND RESIZE HANDLE
+   Controls used to connect and resize selected cards.
+   ========================================================= */
+
+/* Connection point attached to a card. */
+.port {
+    position: absolute;
+
+    width: 22px;
+    height: 22px;
+
+    border-radius: 50%;
+
+    background: var(--c);
+    border: 3px solid #fff;
+
+    box-shadow:
+        0 0 0 1px var(--c),
+        0 2px 6px #0003;
+
+    display: none;
+    touch-action: none;
+
+    /* Keeps connector dots visually consistent when zooming. */
+    transform: translate(-50%, -50%) scale(var(--inv, 1));
+
+    z-index: 3;
+}
+
+/* Larger invisible touch area around connector dots. */
+.port::after {
+    content: "";
+
+    position: absolute;
+    inset: -12px;
+
+    border-radius: 50%;
+}
+
+/* Top connection point. */
+.port[data-side=t] {
+    left: 50%;
+    top: -5px;
+}
+
+/* Bottom connection point. */
+.port[data-side=b] {
+    left: 50%;
+    top: calc(100% + 1px);
+}
+
+/* Left connection point. */
+.port[data-side=l] {
+    left: -1px;
+    top: 50%;
+}
+
+/* Right connection point. */
+.port[data-side=r] {
+    left: calc(100% + 1px);
+    top: 50%;
+}
+
+/* Card resize handle. */
+.rs {
+    position: absolute;
+
+    right: -4px;
+    bottom: -4px;
+
+    width: 18px;
+    height: 18px;
+
+    border-radius: 7px;
+
+    background: #fff;
+    border: 3px solid var(--c);
+
+    display: none;
+
+    transform: scale(var(--inv, 1));
+    transform-origin: 100% 100%;
+
+    touch-action: none;
+    z-index: 3;
+}
+
+/* Larger touch area around the resize handle. */
+.rs::after {
+    content: "";
+
+    position: absolute;
+    inset: -12px;
+}
+
+/* Show connectors and resize handle only on selected cards. */
+.card.selected .port,
+.card.selected .rs {
+    display: block;
+}
+
+
+/* =========================================================
+   7. EMPTY CANVAS MESSAGE
+   Message displayed when the workspace has no cards.
+   ========================================================= */
+
+#empty {
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    transform: translate(-50%, -50%);
+
+    text-align: center;
+
+    color: #8590a5;
+    font-size: 14px;
+    font-weight: 800;
+
+    pointer-events: none;
+}
+
+
+/* =========================================================
+   8. ZOOM CONTROLS
+   Floating buttons used to zoom in and out.
+   ========================================================= */
+
+.zoomctl {
+    position: absolute;
+
+    right: 12px;
+    bottom: calc(12px + var(--sheet));
+
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    z-index: 5;
+
+    transition:
+        bottom .22s cubic-bezier(.2, .8, .2, 1);
+}
+
+/* Individual zoom buttons. */
+.zoomctl button {
+    width: 44px;
+    height: 44px;
+
+    padding: 0;
+    font-size: 18px;
+
+    background: #fff;
+    border: 2px solid var(--line);
+
+    box-shadow: 0 3px 0 var(--line-d);
+}
+
+/* Pressed zoom button. */
+.zoomctl button:active {
+    box-shadow: 0 0 0 var(--line-d);
+}
+
+/* Zoom percentage label. */
+.zoomctl #zoomPct {
+    font-size: 10px;
+}
+
+
+/* =========================================================
+   9. BOTTOM SHEET / CARD EDITOR
+   Sliding panel used to edit the selected card.
+   ========================================================= */
+
+/* Main bottom editing panel. */
+#sheet {
+    position: absolute;
+
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    max-height: 56%;
+
+    display: flex;
+    flex-direction: column;
+
+    background: #fff;
+
+    border-radius: 28px 28px 0 0;
+
+    box-shadow:
+        0 -6px 0 var(--line),
+        0 -10px 30px #07152f2e;
+
+    z-index: 8;
+
+    /* Initially positioned below the visible screen. */
+    transform: translateY(105%);
+
+    transition:
+        transform .3s cubic-bezier(.34, 1.3, .64, 1);
+
+    user-select: text;
+    -webkit-user-select: text;
+
+    touch-action: pan-y;
+}
+
+/* Slide the editor into view. */
+#sheet.open {
+    transform: none;
+}
+
+/* Bottom sheet heading row. */
+.sh-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 12px 14px 4px;
+
+    flex: none;
+}
+
+/* Bottom sheet heading text. */
+.sh-head b {
+    font-size: 14px;
+    font-weight: 900;
+}
+
+/* Scrollable content area inside the editor. */
+.sh-body {
+    overflow: auto;
+
+    padding: 6px 14px 16px;
+
+    display: grid;
+    gap: 10px;
+}
+
+/* Hide editor content when the panel is minimized. */
+#sheet.min .sh-body {
+    display: none;
+}
+
+/* Arrange editor content sections vertically. */
+.sh-body > div {
+    display: grid;
+    gap: 10px;
+}
+
+/* Text inputs and text areas. */
+input[type=text],
+textarea {
+    width: 100%;
+
+    border: 2px solid var(--line);
+    border-radius: 14px;
+
+    padding: 10px 12px;
+
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+
+    background: #f8faff;
+    color: var(--ink);
+
+    user-select: text;
+    -webkit-user-select: text;
+
+    resize: none;
+}
+
+/* Highlight inputs when the user selects them. */
+input[type=text]:focus,
+textarea:focus {
+    outline: 0;
+
+    border-color: var(--blue);
+    box-shadow: 0 3px 0 var(--blue);
+}
+
+/* Two-column editor layout. */
+.two {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 8px;
+}
+
+/* Segmented button group. */
+.seg {
+    display: flex;
+
+    background: #eef2ff;
+    border-radius: 16px;
+
+    padding: 4px;
+    gap: 4px;
+}
+
+/* Individual segmented buttons. */
+.seg button {
+    flex: 1;
+
+    background: transparent;
+
+    padding: 8px 6px;
+
+    color: #20366f;
+
+    box-shadow: none;
+    border-radius: 12px;
+}
+
+/* Pressed segmented button effect. */
+.seg button:active {
+    transform: scale(.95);
+    box-shadow: none;
+}
+
+/* Currently selected segmented option. */
+.seg button.on {
+    background: #fff;
+    box-shadow: 0 3px 0 #cdd6f0;
+}
+
+/* Container for card colour choices. */
+.swatches {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+/* Individual colour selection button. */
+.sw {
+    width: 32px;
+    height: 32px;
+
+    border-radius: 50%;
+    padding: 0;
+
+    border: 3px solid #fff;
+
+    box-shadow: 0 0 0 1px #cfd7e8;
+}
+
+/* Colour button press effect. */
+.sw:active {
+    transform: scale(.88);
+    box-shadow: 0 0 0 1px #cfd7e8;
+}
+
+/* Highlight the selected colour. */
+.sw.on {
+    box-shadow: 0 0 0 3px var(--ink);
+}
+
+.sw.on:active {
+    box-shadow: 0 0 0 3px var(--ink);
+}
+
+/* Custom colour picker. */
+input[type=color] {
+    width: 32px;
+    height: 32px;
+
+    padding: 0;
+    border: 0;
+
+    border-radius: 50%;
+    background: none;
+}
+
+/* Editor action buttons container. */
+.acts {
+    display: flex;
+    gap: 8px;
+}
+
+/* Give action buttons equal available space. */
+.acts button {
+    flex: 1;
+}
+
+/* Small labels above editor controls. */
+.lbl {
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 800;
+
+    margin-bottom: -4px;
+}
+
+
+/* =========================================================
+   10. NOTE CARDS AND PRIMARY BUTTONS
+   Styling for cards that use the notes-app appearance.
+   ========================================================= */
+
+/* Main action button. */
+.primary {
+    --sh: var(--blue-d);
+
+    background: var(--blue);
+    color: #fff;
+
+    text-transform: uppercase;
+    letter-spacing: .5px;
+}
+
+/* Pastel background for note cards. */
+.card.note {
+    background: var(--bg, #FFF0A8);
+    border-color: rgba(10, 31, 76, .1);
+}
+
+/* Note card title colour. */
+.card.note h3 {
+    color: #0A1F4C;
+}
+
+/* Note card description with a four-line limit. */
+.card.note p {
+    color: #334155;
+
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+
+    overflow: hidden;
+}
+
+
+/* =========================================================
+   11. MODALS AND IMPORT DIALOG
+   Full-screen overlays and their content containers.
+   ========================================================= */
+
+/* Shared overlay used by the import box and modal. */
+#impBox,
+#modal {
+    position: absolute;
+    inset: 0;
+
+    background: #0a1f4c99;
+
+    z-index: 11;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 18px;
+}
+
+/* Main dialog card. */
+.imp-card {
+    background: #fff;
+
+    border-radius: 24px;
+    padding: 18px;
+
+    width: 100%;
+    max-width: 420px;
+
+    display: grid;
+    gap: 10px;
+
+    box-shadow: 0 6px 0 var(--line-d);
+
+    user-select: text;
+    -webkit-user-select: text;
+}
+
+/* Supporting text inside the dialog. */
+.imp-card p {
+    margin: 0;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    color: var(--muted);
+    line-height: 1.45;
+}
+
+/* Dialog action buttons. */
+.imp-card .acts button {
+    flex: 1;
+}
+
+
+/* =========================================================
+   12. MENU AND TOAST NOTIFICATION
+   Dropdown menu and temporary messages.
+   ========================================================= */
+
+/* Main dropdown menu. */
+#menu {
+    position: absolute;
+
+    top: 60px;
+    right: 8px;
+
+    background: #fff;
+    color: var(--ink);
+
+    border-radius: 20px;
+    border: 2px solid var(--line);
+
+    box-shadow:
+        0 5px 0 var(--line-d),
+        0 12px 30px #07152f33;
+
+    padding: 6px;
+
+    z-index: 9;
+    min-width: 200px;
+
+    display: grid;
+}
+
+/* Menu options. */
+#menu button {
+    background: none;
+
+    text-align: left;
+
+    font-weight: 800;
+    font-size: 13px;
+
+    padding: 11px 12px;
+
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+
+    color: var(--ink);
+
+    box-shadow: none;
+    border-radius: 12px;
+}
+
+/* Menu option pressed state. */
+#menu button:active {
+    background: #eef2ff;
+    transform: none;
+    box-shadow: none;
+}
+
+/* Divider between menu groups. */
+#menu hr {
+    border: 0;
+    border-top: 2px solid var(--line);
+
+    margin: 4px 0;
+    width: 100%;
+}
+
+/* Small temporary notification at the bottom. */
+#toast {
+    position: absolute;
+
+    bottom: calc(20px + var(--sheet));
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    background: #07152f;
+    color: #fff;
+
+    padding: 10px 16px;
+
+    border-radius: 20px;
+
+    font-size: 12px;
+    font-weight: 800;
+
+    opacity: 0;
+
+    transition: opacity .2s;
+
+    pointer-events: none;
+    z-index: 12;
+
+    white-space: nowrap;
+
+    box-shadow: 0 3px 0 #000;
+}
+
+
+/* =========================================================
+   13. RESPONSIVE STYLES
+   Adjustments for smaller screens.
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+    /* Hide toolbar hints on narrow screens. */
+    #toolbar .hint {
+        display: none;
+    }
+}
+
+
+/* =========================================================
+   14. V3 HEADER AND NAVIGATION UPDATES
+   Additional top-bar styles introduced in version 3.
+   These rules intentionally override earlier declarations.
+   ========================================================= */
+
+/* Updated header spacing. */
+header {
+    padding: 0 8px;
+    gap: 4px;
+}
+
+/* Icon-only header buttons. */
+.ib {
+    --sh: #ffffff22;
+
+    width: 42px;
+    height: 42px;
+
+    padding: 0;
+
+    display: grid;
+    place-items: center;
+
+    background: #ffffff1a;
+    color: #fff;
+
+    border-radius: 14px;
+    flex: none;
+}
+
+/* Primary header icon button. */
+.ib.pri {
+    --sh: var(--blue-d);
+
+    background: var(--blue);
+}
+
+/* Ensure SVG icons behave as block elements. */
+svg {
+    display: block;
+}
+
+/* Editable canvas title in the header. */
+#title {
+    flex: 1;
+    min-width: 0;
+
+    background: transparent;
+
+    border: 0;
+    border-radius: 10px;
+
+    color: #fff;
+
+    font-size: 17px;
+    font-weight: 900;
+
+    padding: 8px 6px;
+
+    user-select: text;
+    -webkit-user-select: text;
+}
+
+/* Highlight the title when editing it. */
+#title:focus {
+    background: #ffffff1a;
+    outline: 0;
+}
+
+
+/* =========================================================
+   15. SEARCH BAR
+   Search input and matching-result count.
+   ========================================================= */
+
+/* Search bar container. */
+#searchBar {
+    flex: none;
+
+    display: flex;
+    gap: 6px;
+    align-items: center;
+
+    padding: 8px 10px;
+
+    background: #fff;
+    border-bottom: 2px solid var(--line);
+
+    z-index: 4;
+}
+
+/* Search input field. */
+#q {
+    flex: 1;
+    min-width: 0;
+
+    border: 2px solid var(--line);
+    border-radius: 14px;
+
+    padding: 9px 12px;
+
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+
+    background: #f8faff;
+    color: var(--ink);
+
+    user-select: text;
+    -webkit-user-select: text;
+}
+
+/* Search input focus state. */
+#q:focus {
+    outline: 0;
+    border-color: var(--blue);
+}
+
+/* Number of search results. */
+#qCount {
+    font-size: 11px;
+    font-weight: 800;
+
+    color: var(--muted);
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   16. UNDO AND REDO CONTROLS
+   Floating controls positioned opposite the zoom buttons.
+   ========================================================= */
+
+.undoctl {
+    position: absolute;
+
+    left: 12px;
+    bottom: calc(12px + var(--sheet));
+
+    display: flex;
+    gap: 8px;
+
+    z-index: 5;
+
+    transition:
+        bottom .22s cubic-bezier(.2, .8, .2, 1);
+}
+
+/* Individual undo/redo buttons. */
+.undoctl button {
+    width: 44px;
+    height: 44px;
+
+    padding: 0;
+
+    display: grid;
+    place-items: center;
+
+    border: 2px solid var(--line);
+
+    box-shadow: 0 3px 0 var(--line-d);
+}
+
+/* Pressed undo/redo button. */
+.undoctl button:active {
+    box-shadow: 0 0 0 var(--line-d);
+}
+
+/* Centre icons inside zoom buttons. */
+.zoomctl button {
+    display: grid;
+    place-items: center;
+}
+
+
+/* =========================================================
+   17. V3 CARD OVERRIDES
+   Updated card dimensions and additional card components.
+   ========================================================= */
+
+/* Limit dropdown menu height and allow scrolling. */
+#menu {
+    max-height: calc(100% - 70px);
+    overflow: auto;
+}
+
+/* Updated V3 card dimensions. */
+.card {
+    border: 2px solid var(--line);
+    border-radius: 22px;
+
+    min-height: 0;
+
+    padding: 12px 14px 14px;
+}
+
+/* Dim cards that are not currently relevant. */
+.card.dim {
+    opacity: .2;
+}
+
+/* Card heading row: icon, category and status. */
+.hd {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    margin-bottom: 8px;
+}
+
+/* Coloured icon container inside a card. */
+.chip {
+    width: 30px;
+    height: 30px;
+
+    border-radius: 11px;
+
+    display: grid;
+    place-items: center;
+
+    background: var(--c);
+    color: #fff;
+
+    flex: none;
+
+    box-shadow: 0 2px 0 #0003;
+}
+
+/* Allow the card category to use remaining heading space. */
+.hd .kind {
+    margin: 0;
+
+    flex: 1;
+    min-width: 0;
+}
+
+/* Card task status label. */
+.status {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+
+    font-size: 10px;
+    font-weight: 900;
+
+    padding: 5px 10px;
+
+    border-radius: 999px;
+
+    background: #eef2ff;
+    color: #20366f;
+
+    touch-action: none;
+    white-space: nowrap;
+}
+
+/* Appearance of an in-progress task. */
+.card[data-s=doing] .status {
+    background: #fff1d6;
+    color: #b54708;
+}
+
+/* Appearance of a completed task. */
+.card[data-s=done] .status {
+    background: #d5f5e3;
+    color: #067647;
+}
+
+/* Completed card titles appear crossed out. */
+.card[data-s=done] h3 {
+    text-decoration: line-through;
+    opacity: .55;
+}
+
+
+/* =========================================================
+   18. MEDIA THUMBNAILS
+   Preview areas for images and video content.
+   ========================================================= */
+
+/* Media preview container. */
+.thumb {
+    position: relative;
+
+    aspect-ratio: 16 / 9;
+
+    border-radius: 16px;
+    overflow: hidden;
+
+    background: #eef2ff;
+
+    display: grid;
+    place-items: center;
+
+    color: #7d8fc0;
+
+    margin-bottom: 10px;
+
+    touch-action: none;
+}
+
+/* Image fills the entire thumbnail. */
+.thumb img {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+/* Play button displayed over video thumbnails. */
+.play {
+    position: absolute;
+
+    width: 48px;
+    height: 48px;
+
+    border-radius: 50%;
+
+    background: #0a1f4ccc;
+    color: #fff;
+
+    display: grid;
+    place-items: center;
+
+    box-shadow: 0 3px 0 #06133A;
+}
+
+/* Play icon appearance. */
+.play svg {
+    fill: #fff;
+    margin-left: 3px;
+}
+
+/* Source information displayed beneath media. */
+.src {
+    font-size: 11px;
+
+    color: var(--muted);
+
+    margin-top: 8px;
+
+    font-weight: 800;
+
+    overflow-wrap: anywhere;
+}
+
+/* Limit link-card descriptions to three lines. */
+.card[data-t=link] p {
+    display: -webkit-box;
+
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+
+    overflow: hidden;
+}
+
+
+/* =========================================================
+   19. CARD TYPE SELECTOR AND LINK URL
+   Additional editor controls for different card types.
+   ========================================================= */
+
+/* Allow card type options to wrap onto multiple lines. */
+.seg.types {
+    flex-wrap: wrap;
+}
+
+/* Give card type buttons flexible widths. */
+.seg.types button {
+    flex: 1 0 30%;
+}
+
+/* Prevent long URLs from overflowing their container. */
+#lkUrl {
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================================
+   20. ADD CARD MENU
+   Grid of options for creating new canvas cards.
+   ========================================================= */
+
+/* Add-card popup container. */
+#addMenu {
+    position: absolute;
+
+    top: 60px;
+    right: 8px;
+    left: 8px;
+
+    margin-left: auto;
+    max-width: 340px;
+
+    background: #fff;
+
+    border-radius: 24px;
+    border: 2px solid var(--line);
+
+    box-shadow:
+        0 5px 0 var(--line-d),
+        0 12px 30px #07152f33;
+
+    padding: 10px;
+
+    z-index: 9;
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 8px;
+}
+
+/* Individual option inside the add-card menu. */
+.tile {
+    --sh: #cdd6f0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 6px;
+
+    padding: 12px 4px;
+
+    background: #f5f7fc;
+
+    border-radius: 18px;
+
+    font-size: 12px;
+
+    margin: 0;
+}
+
+/* Coloured icon container inside an add-card option. */
+.tc {
+    width: 40px;
+    height: 40px;
+
+    border-radius: 14px;
+
+    display: grid;
+    place-items: center;
+
+    color: #fff;
+
+    box-shadow: 0 3px 0 #0003;
+}
+
+
+/* =========================================================
+   21. MEDIA VIEWER
+   Full-screen area for opening media and linked content.
+   ========================================================= */
+
+/* Full-screen media viewer. */
+#viewer {
+    position: absolute;
+    inset: 0;
+
+    z-index: 10;
+
+    background: #07102a;
+    color: #fff;
+
+    display: flex;
+    flex-direction: column;
+}
+
+/* Viewer header containing title and controls. */
+.vh {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 8px;
+
+    padding: 10px 12px;
+}
+
+/* Viewer title. */
+.vh b {
+    flex: 1;
+    min-width: 0;
+
+    font-size: 14px;
+    font-weight: 900;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Viewer action buttons. */
+.vh button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Main content area of the viewer. */
+#vBody {
+    flex: 1;
+    min-height: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: auto;
+}
+
+/* Embedded websites and videos. */
+#vBody iframe,
+#vBody video {
+    width: 100%;
+    height: 100%;
+
+    border: 0;
+    background: #000;
+}
+
+/* Maintain video aspect ratio for embedded video frames. */
+#vBody iframe.vid {
+    height: auto;
+    aspect-ratio: 16 / 9;
+}
+
+/* Keep video elements within the viewer height. */
+#vBody video {
+    height: auto;
+    max-height: 100%;
+}
+
+/* Images opened in the viewer. */
+#vBody > img {
+    max-width: 100%;
+    max-height: 100%;
+
+    object-fit: contain;
+}
+
+
+/* =========================================================
+   22. WEBSITE PREVIEW
+   Content displayed when opening a website card.
+   ========================================================= */
+
+/* Website preview content container. */
+.sitebox {
+    max-width: 460px;
+    width: 100%;
+
+    padding: 16px;
+
+    display: grid;
+    gap: 12px;
+
+    align-self: start;
+
+    user-select: text;
+    -webkit-user-select: text;
+}
+
+/* Website preview image. */
+.sitebox img {
+    width: 100%;
+
+    border-radius: 18px;
+
+    max-height: 260px;
+
+    object-fit: cover;
+}
+
+/* Website preview title. */
+.sitebox h3 {
+    margin: 0;
+
+    font-size: 18px;
+    font-weight: 900;
+}
+
+/* Website preview description. */
+.sitebox p {
+    margin: 0;
+
+    font-size: 13px;
+    line-height: 1.5;
+
+    color: #c3cdea;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================================
+   23. VIEWER FOOTNOTE
+   Small explanatory message at the bottom of the viewer.
+   ========================================================= */
+
+#vNote {
+    margin: 0;
+
+    padding: 8px 14px 14px;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    color: #9fb0d8;
+
+    text-align: center;
+}
